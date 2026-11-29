@@ -51,6 +51,20 @@ Sem metodologia configurada, o site abre, mas a análise responde que a metodolo
 
 `npx vercel deploy --prod` na raiz. Configure as variáveis acima em Settings → Environment Variables. A função roda na região `gru1` (São Paulo), com até 300 s por análise (`vercel.json`).
 
+## Registro na Solana
+
+O registro dos laudos na Solana fica no repositório [caxconte/damma-solana](https://github.com/caxconte/damma-solana): programa `damma-laudos` (Rust, Anchor) publicado na devnet.
+
+| Rede | Program ID |
+| --- | --- |
+| Devnet | `AHGxMD57J2xMCsVsTBnCLnpGMKhytbYDbvV2GdCdLBuo` |
+
+[Ver no Solana Explorer](https://explorer.solana.com/address/AHGxMD57J2xMCsVsTBnCLnpGMKhytbYDbvV2GdCdLBuo?cluster=devnet)
+
+Na rede vai só o SHA-256 do conteúdo e do laudo, o resultado e a versão do método, nunca o texto. Reemitir um laudo cria uma versão nova ligada à anterior, que fica como "Substituído" e não é apagada. Qualquer pessoa confere o registro sem precisar confiar na DAMMA. O registro prova existência e data do laudo, não a verdade do conteúdo.
+
+No site, a seção Registro do laudo ainda mostra "Não realizado": a ligação do site com o programa é o próximo passo.
+
 ## Segurança e dados
 
 - Segredos ficam só em variáveis de ambiente (`servidor/.env` está no `.gitignore`).
