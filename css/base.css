@@ -1,0 +1,254 @@
+/* DAMMA base: tokens e componentes compartilhados por index.html e app.html.
+   Identidade visual DAMMA (board de 28/11/2026): Petróleo #1E2B30, Pau-brasil #8E1730, Topázio #F6E9DF, Âmbar #D67A4A.
+   Chão Topázio; campos Petróleo (barra lateral, faixas de marca); Pau-brasil em ações e divergência; Âmbar só para indício.
+   Jost (geométrica, como o logotipo) nos títulos e assinaturas; Archivo no texto. Ladrilhos de quarto de círculo e casas de tabuleiro. */
+
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/jost-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/jost-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  /* Marca */
+  --petroleo: #1E2B30;
+  --petroleo-2: #27373E;
+  --pau-brasil: #8E1730;
+  --pau-brasil-escuro: #74112A;
+  --topazio: #F6E9DF;
+  --topazio-fundo: #EFDFD2;
+  --ambar: #D67A4A;
+  --ambar-texto: #8F431B;
+
+  --fonte: Archivo, "Segoe UI", Arial, sans-serif;
+  --fonte-titulo: Jost, Archivo, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --raio: 6px;
+  --raio-p: 4px;
+  --lateral: #1E2B30;
+  --destaque: #8E1730;
+  --neutro-status: #7D8A8F;
+  --sombra: 0 0 0 1px var(--borda);
+  --sombra-papel: 0 1px 0 rgba(30, 43, 48, .06), 0 18px 40px -18px rgba(0, 0, 0, .3);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Papéis de cor (nomes mantidos para app.js/app.css). --tinta é o RGB dos fios e tons translúcidos.
+   Três conjuntos: claro (padrão, e sempre no laudo, que é documento), chão escuro (tema escuro) e campo Petróleo (.escuro, barra lateral). */
+:root, .claro, .laudo {
+  --fundo: #F6E9DF;
+  --papel: #FCF7F2;
+  --superficie: #FCF7F2;
+  --superficie-alta: #EADACB;
+  --topazio-fundo: #EFDFD2;
+  --tinta: 30, 43, 48;
+  --borda: rgba(30, 43, 48, .12);
+  --linha: rgba(30, 43, 48, .2);
+  --linha-forte: rgba(30, 43, 48, .42);
+  --texto: #1E2B30;
+  --suave: #56636A;
+  --destaque-texto: #8E1730;
+  --indicio-papel: #8F431B;
+  color-scheme: light;
+}
+.claro, .laudo { color: var(--texto); }
+
+/* Tema escuro: chão mais fundo que o Petróleo, para os campos Petróleo continuarem a se destacar. */
+:root[data-tema="escuro"] {
+  --fundo: #141D21;
+  --papel: #1E2B30;
+  --superficie: #1B272C;
+  --superficie-alta: #2A3A41;
+  --topazio-fundo: #2A3A41;
+  --tinta: 246, 233, 223;
+  --borda: rgba(246, 233, 223, .1);
+  --linha: rgba(246, 233, 223, .17);
+  --linha-forte: rgba(246, 233, 223, .4);
+  --texto: #F6E9DF;
+  --suave: #B9B1A8;
+  --destaque-texto: #F0A3B1;
+  --indicio-papel: #EBA27D;
+  color-scheme: dark;
+}
+
+/* Campo Petróleo: qualquer região escura troca os papéis de cor localmente. */
+.escuro, aside {
+  --fundo: #1E2B30;
+  --papel: #27373E;
+  --superficie: #27373E;
+  --superficie-alta: #33454C;
+  --topazio-fundo: #33454C;
+  --tinta: 246, 233, 223;
+  --borda: rgba(246, 233, 223, .12);
+  --linha: rgba(246, 233, 223, .2);
+  --linha-forte: rgba(246, 233, 223, .45);
+  --texto: #F6E9DF;
+  --suave: #BDB5AC;
+  --destaque-texto: #F0A3B1;
+  --indicio-papel: #EBA27D;
+  color-scheme: dark;
+  color: var(--texto);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; transition: background-color .25s, color .25s; background: var(--fundo); color: var(--texto); font: 400 16px/1.55 var(--fonte); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0; }
+h1, h2 { font-family: var(--fonte-titulo); font-weight: 500; letter-spacing: -.01em; }
+h1 { font-size: 34px; }
+h2 { font-size: 21px; }
+h3 { font-size: 15.5px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .45; }
+::selection { background: var(--pau-brasil); color: var(--topazio); }
+:focus-visible { outline: 2px solid var(--pau-brasil); outline-offset: 2px; }
+.escuro :focus-visible, aside :focus-visible { outline-color: var(--topazio); }
+a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+html { scrollbar-color: rgba(var(--tinta), .35) transparent; }
+svg.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Marca ---------- */
+.marca { display: inline-flex; align-items: center; gap: .5em; font-size: 24px; line-height: 1; color: var(--texto); }
+.marca svg { display: block; width: auto; fill: currentColor; flex: none; }
+.marca-simbolo { height: 1.4em; }
+.marca-simbolo .vermelho { fill: var(--pau-brasil); }
+.escuro .marca-simbolo .vermelho, aside .marca-simbolo .vermelho { fill: #A8213F; }
+.marca-nome { height: .68em; }
+.assinatura { font-family: var(--fonte-titulo); font-size: 12.5px; font-weight: 400; letter-spacing: .42em; text-transform: uppercase; color: var(--suave); line-height: 1.9; }
+
+/* Ladrilhos de quarto de círculo (padrão da identidade). Cada .ladrilho é uma casa; ::before é o quarto de círculo. */
+.ladrilhos { display: grid; grid-template-columns: repeat(var(--colunas, 4), 1fr); }
+.ladrilho { position: relative; aspect-ratio: 1; background: var(--c1, var(--petroleo)); overflow: hidden; }
+.ladrilho::before { content: ""; position: absolute; inset: 0; background: var(--c2, var(--topazio)); border-radius: 0 0 0 100%; }
+.ladrilho.r1::before { border-radius: 0 0 100% 0; }
+.ladrilho.r2::before { border-radius: 0 100% 0 0; }
+.ladrilho.r3::before { border-radius: 100% 0 0 0; }
+.ladrilho.cheio::before { display: none; }
+
+/* ---------- Estrutura do app ---------- */
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100%; }
+aside { background: var(--lateral); padding: 26px 16px 0; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; overflow-y: auto; overflow-x: hidden; }
+aside > .marca { padding: 0 10px 22px; font-size: 23px; }
+.grupo-titulo { color: var(--suave); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 16px 10px 6px; }
+.menu-item { position: relative; display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; background: none; border: 0; border-radius: var(--raio-p); padding: 10px 10px; font-weight: 500; color: var(--suave); transition: background .15s, color .15s; }
+.menu-item:hover { background: var(--superficie); color: var(--texto); }
+.menu-item.atual { background: var(--topazio); color: var(--petroleo); font-weight: 600; }
+.menu-item .rotulo-curto { display: none; }
+.menu-item .seta { margin-left: auto; transition: transform .2s; width: 16px; height: 16px; }
+.ponto { width: 7px; height: 7px; border-radius: 50%; background: var(--texto); flex: none; }
+.rodape-lateral { margin: auto -16px 0; padding: 22px 26px 0; color: var(--suave); font-size: 12.5px; line-height: 1.5; display: grid; gap: 10px; }
+.rodape-lateral .assinatura { color: var(--texto); font-size: 11.5px; letter-spacing: .38em; line-height: 2; }
+.rodape-lateral .ladrilhos { --colunas: 6; margin: 8px -26px 0; }
+
+main { padding: 26px 48px 64px; max-width: 1160px; width: 100%; margin: 0 auto; }
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 30px; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
+.migalhas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--suave); font-size: 14px; }
+.migalhas button { background: none; border: 0; padding: 0; color: var(--suave); text-decoration: underline; text-underline-offset: 3px; }
+.migalhas strong { color: var(--texto); font-weight: 600; }
+.aviso { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--destaque-texto); padding: 5px 10px; border-radius: var(--raio-p); box-shadow: inset 0 0 0 1px rgba(142, 23, 48, .45); background: rgba(142, 23, 48, .05); }
+.escuro .aviso { color: var(--topazio); box-shadow: inset 0 0 0 1px var(--linha-forte); background: transparent; }
+
+.cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px; margin-bottom: 10px; }
+.intro { color: var(--suave); margin-bottom: 28px; font-size: 16.5px; }
+.secao-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 40px 0 14px; }
+.secao-titulo span { color: var(--suave); font-size: 14px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .02em; padding: 2px 8px; white-space: nowrap; border-radius: var(--raio-p); box-shadow: inset 0 0 0 1px var(--linha-forte); color: var(--suave); }
+.tag.real { background: var(--texto); color: var(--fundo); box-shadow: none; }
+
+/* Cartão: papel com fio, sem sombra de halo. */
+.cartao { background: var(--superficie); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+.clicavel { border: 0; text-align: left; transition: box-shadow .18s, background .18s, transform .18s var(--ease); }
+.clicavel:hover { box-shadow: 0 0 0 1px var(--linha-forte), 0 10px 24px -14px rgba(30, 43, 48, .35); transform: translateY(-1px); }
+.cartao p { color: var(--suave); }
+.cartao-topo { display: flex; align-items: center; gap: 10px; }
+.cartao-topo svg.ic { width: 22px; height: 22px; }
+.icone-redondo { width: 36px; height: 36px; border-radius: var(--raio-p); background: var(--topazio-fundo); display: grid; place-items: center; color: var(--texto); }
+.escuro .icone-redondo { background: var(--superficie-alta); }
+
+.numero { font-family: var(--fonte-titulo); font-size: 30px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+.lista { display: grid; gap: 0; border-top: 1px solid var(--linha); }
+.linha { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 14px 6px; border-bottom: 1px solid var(--linha); transition: background .15s; }
+.linha small { display: block; color: var(--suave); font-size: 14px; }
+.linha-acoes { display: flex; align-items: center; gap: 8px; }
+
+/* Botões: retangulares, como as peças do símbolo. */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--pau-brasil); color: #FFF8F2; border: 0; border-radius: var(--raio-p); padding: 10px 20px; font-weight: 600; letter-spacing: .01em; text-decoration: none; transition: background .15s, transform .15s var(--ease); }
+.botao:hover:not(:disabled) { background: var(--pau-brasil-escuro); }
+.botao:active:not(:disabled) { transform: translateY(1px); }
+.botao.leve { background: transparent; color: var(--texto); box-shadow: inset 0 0 0 1px var(--linha-forte); }
+.botao.leve:hover:not(:disabled) { background: var(--superficie-alta); }
+.botao.pequeno { padding: 7px 13px; font-size: 14px; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.alerta-texto { color: var(--destaque-texto); font-weight: 500; }
+
+.passos { display: flex; align-items: center; gap: 8px; margin-bottom: 26px; flex-wrap: wrap; }
+.passo .n { width: 30px; height: 30px; display: grid; place-items: center; background: var(--superficie-alta); font-weight: 700; font-size: 14px; }
+
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 0; }
+dt { color: var(--suave); }
+dd { margin: 0; font-weight: 500; }
+.campo { width: 100%; background: var(--papel); border: 1px solid var(--linha-forte); border-radius: var(--raio-p); padding: 10px 14px; }
+.campo:focus { outline: none; border-color: var(--texto); box-shadow: 0 0 0 3px rgba(142, 23, 48, .15); }
+
+.tabela { overflow-x: auto; background: var(--superficie); border-radius: var(--raio); padding: 4px 8px; box-shadow: var(--sombra); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 15px; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background .15s; }
+tbody tr:hover { background: rgba(var(--tinta), .04); }
+th { color: var(--suave); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.vazio { padding: 26px; border-radius: var(--raio); box-shadow: inset 0 0 0 1px var(--linha); color: var(--suave); text-align: center; }
+
+/* Laudo: folha de papel com faixa de ladrilhos no topo. */
+.laudo { position: relative; background: var(--papel); color: var(--texto); border-radius: var(--raio); padding: 40px 40px 34px; display: grid; gap: 22px; box-shadow: 0 0 0 1px var(--borda), var(--sombra-papel); overflow: hidden; }
+.laudo::before { content: ""; position: absolute; inset: 0 0 auto; height: 10px;
+  background:
+    radial-gradient(circle at 0 100%, var(--topazio) 9.5px, transparent 10px) 0 0 / 40px 10px,
+    linear-gradient(90deg, var(--petroleo) 0 10px, var(--pau-brasil) 10px 20px, var(--petroleo) 20px 30px, var(--ambar) 30px 40px) 0 0 / 40px 10px; }
+.laudo-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 20px; border-bottom: 2px solid var(--texto); padding-bottom: 14px; }
+.laudo-topo h2, .laudo-topo .titulo-laudo { font-family: var(--fonte-titulo); }
+.modelo { color: var(--pau-brasil); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.laudo section { display: grid; gap: 8px; }
+.laudo ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.simulado { color: var(--suave); font-style: italic; }
+.laudo-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--linha); border-radius: var(--raio-p); }
+.laudo-numeros div { display: grid; gap: 2px; padding: 12px 14px; }
+.laudo-numeros div + div { border-left: 1px solid var(--linha); }
+.laudo-numeros strong { font-family: var(--fonte-titulo); font-size: 22px; font-weight: 500; }
+.laudo-numeros span { color: var(--suave); font-size: 13.5px; }
+.laudo .rastro summary { cursor: pointer; color: var(--suave); font-size: 14.5px; }
+.laudo .rastro[open] summary { margin-bottom: 8px; }
+.escolha .cartao-topo { justify-content: space-between; }
+.marca-escolha { width: 28px; height: 28px; display: grid; place-items: center; background: var(--texto); color: var(--fundo); font-weight: 700; }
+.hash { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+
+/* Dica (tooltip) */
+.dica { position: absolute; left: 0; top: calc(100% + 8px); z-index: 5; width: 250px; background: var(--petroleo); color: var(--topazio); border-radius: var(--raio-p); padding: 10px 12px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 10px 24px -8px rgba(30, 43, 48, .45); opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .15s, transform .15s; }
+.dica small { display: block; margin-top: 4px; color: #BDB5AC; font-size: 12px; }
+
+.aviso-flutuante { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; background: var(--petroleo); color: var(--topazio); padding: 11px 20px; border-radius: var(--raio-p); font-weight: 600; box-shadow: 0 14px 30px -10px rgba(30, 43, 48, .5); transition: opacity .25s, transform .25s var(--ease); pointer-events: none; z-index: 60; }
+.aviso-flutuante.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  aside { position: static; height: auto; }
+  main { padding: 20px 16px 40px; }
+  .laudo { padding: 30px 22px 24px; }
+  h1 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Botão de tema ---------- */
+.tema-botao { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; border-radius: var(--raio-p); padding: 9px 10px; color: var(--suave); font-size: 14.5px; font-weight: 500; transition: background .15s, color .15s; }
+.tema-botao:hover { background: var(--superficie); color: var(--texto); }
+.tema-botao .ic { width: 18px; height: 18px; }
+.tema-botao .ic-sol { display: none; }
+[data-tema="escuro"] .tema-botao .ic-sol { display: block; }
+[data-tema="escuro"] .tema-botao .ic-lua { display: none; }
+[data-tema="escuro"] .aviso-flutuante, [data-tema="escuro"] .dica { background: var(--topazio); color: var(--petroleo); }
+[data-tema="escuro"] .dica small { color: #56636A; }

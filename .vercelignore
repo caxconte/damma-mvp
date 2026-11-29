@@ -1,0 +1,17 @@
+SPEC.md
+SPEC-v0.2.md
+DEPLOY.md
+css/referencia-prototipo.css
+.DS_Store
+docs/
+LEIA-ME.md
+PRODUCT.md
+DESIGN.md
+.impeccable/
+CLAUDE.md
+servidor/
+node_modules/
+.env
+.env.*
+.vercel/
+privado/

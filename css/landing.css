@@ -1,0 +1,215 @@
+/* DAMMA landing (index.html). Usa os tokens de base.css; prefixo lp- para não colidir com app.css. */
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+.lp-faixa { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+.lp-main { padding: 0; max-width: none; margin: 0; }
+.lp-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.lp-pular { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--topazio); color: var(--petroleo); padding: 8px 16px; border-radius: var(--raio-p); font-weight: 600; text-decoration: none; transition: top .15s; }
+.lp-pular:focus { top: 12px; }
+
+/* ---------- Topo ---------- */
+.lp-topo { position: sticky; top: 0; z-index: 10; background: var(--petroleo); border-bottom: 1px solid rgba(246, 233, 223, .1); }
+.lp-topo-interno { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 68px; }
+.lp-marca { color: var(--texto); text-decoration: none; font-size: 22px; border-radius: var(--raio-p); }
+.lp-botao-topo { padding: 9px 16px; font-size: 14.5px; }
+
+/* ---------- Tipografia ---------- */
+.lp-h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 500; line-height: 1.08; letter-spacing: -.015em; max-width: 20ch; }
+.lp-intro { color: var(--suave); font-size: 18px; max-width: 58ch; }
+.lp-nota { color: var(--suave); font-size: 14px; max-width: 72ch; }
+.lp-secao-cabeca { display: grid; gap: 14px; margin-bottom: 44px; }
+.lp-codigos { font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--suave); }
+
+/* ---------- Abertura ---------- */
+.lp-hero { position: relative; overflow: hidden; background: var(--petroleo); min-height: min(720px, calc(100svh - 68px)); display: grid; align-items: center; }
+.lp-hero-grade { position: relative; z-index: 1; padding-top: 72px; padding-bottom: 72px; }
+.lp-hero-texto { display: grid; gap: 26px; max-width: 600px; }
+.lp-hero h1 { font-size: clamp(40px, 5.6vw, 76px); font-weight: 500; letter-spacing: -.025em; line-height: 1.02; max-width: 13ch; }
+.lp-lead { color: var(--suave); font-size: 18.5px; line-height: 1.6; max-width: 52ch; }
+.lp-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.lp-botao { padding: 14px 24px; font-size: 16px; }
+.lp-cta-nota { color: var(--suave); font-size: 14px; }
+.lp-lema { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+.lp-lema-fio { width: 56px; height: 1px; background: var(--linha-forte); }
+.lp-lema .assinatura { color: var(--texto); font-size: 13px; letter-spacing: .5em; line-height: 2; }
+
+/* Mosaico: 4×4 ladrilhos ocupando a metade direita, sangrando na borda. */
+.lp-mosaico { --colunas: 4; position: absolute; top: 0; bottom: 0; right: 0; width: min(46vw, 720px); align-content: center; }
+.lp-mosaico .ladrilho::before { transform-origin: center; animation: lp-virar 1.1s var(--ease) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
+@keyframes lp-virar { from { transform: rotate(-90deg) scale(.6); opacity: .2; } }
+
+/* ---------- Seções ---------- */
+.lp-secao { padding: 104px 0; }
+.lp-secao + .lp-secao:not(.escuro) { border-top: 1px solid var(--linha); }
+
+/* Três perguntas: colunas com fio, glifo de ladrilho em cada uma. */
+.lp-perguntas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--texto); }
+.lp-perguntas > li { display: grid; align-content: start; gap: 10px; padding: 26px 28px 0 0; }
+.lp-perguntas > li + li { padding-left: 28px; border-left: 1px solid var(--linha); }
+.lp-perguntas h3 { font-family: var(--fonte-titulo); font-size: 24px; font-weight: 500; }
+.lp-perguntas p { color: var(--suave); font-size: 16.5px; }
+.lp-glifo { width: 40px; margin-bottom: 8px; }
+.lp-vereditos { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lp-vereditos .tag { white-space: normal; color: var(--texto); }
+
+/* Entradas: cinco colunas com fio grosso no topo. */
+.lp-entradas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; }
+.lp-entradas > li { display: grid; align-content: start; gap: 10px; padding-top: 20px; border-top: 2px solid var(--texto); }
+.lp-entradas .ic { width: 24px; height: 24px; color: var(--destaque-texto); }
+.lp-entradas h3 { font-family: var(--fonte-titulo); font-size: 21px; font-weight: 500; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.lp-entradas p { color: var(--suave); font-size: 15px; }
+.lp-entrada-breve { border-top-color: var(--linha-forte) !important; }
+.lp-entrada-breve .ic, .lp-entrada-breve h3, .lp-entrada-breve p { color: var(--suave); }
+
+/* Passos: uma fileira do tabuleiro, casas alternadas; a última leva a peça pau-brasil. */
+.lp-passos { list-style: none; margin: 0 0 56px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lp-casa { position: relative; aspect-ratio: 1; display: grid; grid-template-rows: auto 1fr auto; align-content: start; gap: 8px; padding: 22px; background: #EFDFD2; --texto: #1E2B30; --suave: #56636A; color: var(--texto); overflow: hidden; }
+.lp-casa h3 { font-family: var(--fonte-titulo); font-size: 19px; font-weight: 500; align-self: end; }
+.lp-casa p { color: var(--suave); font-size: 14.5px; line-height: 1.45; }
+.lp-casa-escura { background: var(--petroleo); --texto: #F6E9DF; --suave: #C2BAB1; color: var(--texto); }
+.lp-casa-peca { background: var(--pau-brasil); --texto: #F6E9DF; --suave: #F1CFD5; color: var(--texto); }
+.lp-n { font-family: var(--fonte-titulo); font-size: 44px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.lp-casa-peca::after { content: ""; position: absolute; right: -1px; top: -1px; width: 34%; aspect-ratio: 1; background: var(--topazio); border-radius: 0 0 0 100%; }
+
+.lp-pacote { display: grid; gap: 24px; }
+.lp-pacote-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding-bottom: 14px; border-bottom: 2px solid var(--texto); }
+.lp-pacote-cabeca h3 { font-family: var(--fonte-titulo); font-size: 22px; font-weight: 500; }
+.lp-blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; }
+.lp-bloco { display: grid; gap: 6px; align-content: start; }
+.lp-bloco-nome { font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+.lp-itens { list-style: none; margin: 0; padding: 0; }
+.lp-itens li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linha); font-weight: 500; }
+.lp-itens li::before { content: ""; width: 10px; height: 10px; flex: none; background: var(--destaque-texto); border-radius: 0 100% 0 0; }
+#bloco-historico + .lp-itens li::before { background: var(--ambar); }
+
+/* Laudo em faixa petróleo, folha de papel à direita. */
+.lp-secao-laudo { background: var(--petroleo); }
+.lp-laudo-grade { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: start; }
+.lp-laudo-texto { position: sticky; top: 108px; margin-bottom: 0; }
+.lp-lista-simples { list-style: none; margin: 8px 0 0; padding: 0; color: var(--suave); }
+.lp-lista-simples li { padding: 12px 0; border-top: 1px solid var(--linha); }
+.lp-lista-simples strong { color: var(--texto); font-weight: 600; }
+.lp-laudo-figura { margin: 0; display: grid; gap: 14px; }
+.lp-laudo { gap: 22px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .55); }
+.lp-laudo p { max-width: none; }
+.lp-laudo-numero { font-family: var(--fonte-titulo); font-weight: 500; font-size: 22px; }
+.lp-laudo-banner { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--pau-brasil); padding: 10px 14px; border-radius: var(--raio-p); border: 1px solid rgba(142, 23, 48, .45); background: rgba(142, 23, 48, .05); }
+.lp-laudo-entrada { color: var(--suave); font-size: 15px; margin-top: -8px; }
+.lp-laudo-rotulo { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+.lp-regra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; padding: 11px 14px; border-radius: var(--raio-p); box-shadow: inset 0 0 0 1px rgba(var(--tinta), .16); }
+.lp-regra-nome { font-weight: 500; font-size: 15px; }
+.lp-regra-nome code { font-family: var(--mono); font-size: 12.5px; color: var(--suave); margin-right: 6px; }
+.lp-laudo-nota { color: var(--suave); font-size: 13px; }
+.lp-ponto { display: grid; gap: 6px; padding: 14px 16px; border-radius: var(--raio-p); box-shadow: inset 0 0 0 1px rgba(var(--tinta), .16); }
+.lp-ponto-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
+.lp-ponto p { color: var(--suave); font-size: 14.5px; }
+.lp-registro { font-size: 14.5px; gap: 4px 16px; }
+.lp-registro dd { min-width: 0; }
+.lp-registro .hash { font-weight: 400; }
+.lp-selo { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: var(--raio-p); white-space: nowrap; }
+.lp-selo-alerta { background: var(--pau-brasil); color: #FFF8F2; }
+.lp-selo-claro { box-shadow: inset 0 0 0 1px rgba(var(--tinta), .35); color: var(--texto); }
+
+/* O que não é */
+.lp-nao-e { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 72px; align-items: start; }
+.lp-nao-e .lp-secao-cabeca { margin-bottom: 0; }
+.lp-nao-lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--texto); }
+.lp-nao-lista li { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--linha); font-weight: 500; font-size: 16.5px; }
+.lp-nao-lista .ic { color: var(--destaque-texto); flex: none; }
+.lp-limites { margin: 10px 0 0; padding: 20px 22px; border: 1px solid var(--linha-forte); border-radius: var(--raio); background: var(--papel); display: grid; gap: 10px; }
+.lp-limites p { font-size: 15.5px; line-height: 1.6; }
+
+/* Princípios: grade 3×2 com fio. */
+.lp-principios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; }
+.lp-principios li { display: grid; align-content: start; gap: 10px; padding-top: 18px; border-top: 1px solid var(--linha-forte); }
+.lp-principios h3 { font-family: var(--fonte-titulo); font-size: 20px; font-weight: 500; line-height: 1.2; }
+.lp-principios p { color: var(--suave); font-size: 15.5px; }
+
+/* Bateria */
+.lp-bateria { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.lp-bateria li { display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 2px solid var(--texto); }
+.lp-bateria-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
+.lp-bateria h3 { font-family: var(--fonte-titulo); font-size: 24px; font-weight: 500; display: flex; align-items: baseline; gap: 12px; }
+.lp-bateria h3 .lp-codigos { font-size: 14px; }
+.lp-bateria p { color: var(--suave); }
+.lp-bateria-nota { margin-top: 28px; }
+.lp-bateria-link { margin-top: 14px; }
+.lp-bateria-link a { color: var(--destaque-texto); font-weight: 600; border-radius: var(--raio-p); }
+.lp-bateria-link a:hover { color: var(--texto); }
+
+/* Chamada final: campo pau-brasil. */
+.lp-final { position: relative; overflow: hidden; background: var(--pau-brasil); --texto: #F6E9DF; --suave: #F1CFD5; color: var(--texto); padding: 112px 0; }
+.lp-final-interno { position: relative; z-index: 1; display: grid; gap: 18px; justify-items: start; }
+.lp-final .lp-h2 { font-size: clamp(32px, 4.4vw, 56px); max-width: 16ch; }
+.lp-final-ladrilhos { --colunas: 2; position: absolute; right: 0; top: 0; bottom: 0; width: min(34vw, 420px); align-content: center; }
+.lp-botao-claro { background: var(--topazio); color: var(--petroleo); }
+.lp-botao-claro:hover:not(:disabled) { background: #fff; }
+.lp-final :focus-visible { outline-color: var(--topazio); }
+
+/* Rodapé: a assinatura como no board, com fio vertical. */
+.lp-rodape { background: var(--petroleo); padding: 56px 0 44px; color: var(--suave); font-size: 14px; }
+.lp-rodape-interno { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.lp-rodape-marca { display: flex; align-items: center; gap: 28px; }
+.lp-rodape-fio { width: 1px; align-self: stretch; background: var(--linha-forte); }
+.lp-rodape .assinatura { color: var(--texto); font-size: 12px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1080px) {
+  .lp-mosaico { width: 38vw; }
+  .lp-hero-texto { max-width: 54vw; }
+  .lp-passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-casa { aspect-ratio: auto; min-height: 220px; }
+}
+@media (max-width: 960px) {
+  .lp-laudo-grade, .lp-nao-e { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .lp-laudo-texto { position: static; }
+  .lp-entradas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+  .lp-principios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .lp-faixa { padding: 0 20px; }
+  .lp-hero { display: block; min-height: 0; }
+  .lp-hero-texto { max-width: none; }
+  .lp-hero-grade { padding-top: 48px; padding-bottom: 40px; }
+  .lp-mosaico { position: static; width: 100%; --colunas: 8; }
+  .lp-mosaico .ladrilho:nth-child(n+9) { display: none; }
+  .lp-secao { padding: 68px 0; }
+  .lp-secao-cabeca { margin-bottom: 32px; }
+  .lp-perguntas { grid-template-columns: minmax(0, 1fr); }
+  .lp-perguntas > li { padding: 22px 0; }
+  .lp-perguntas > li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--linha); }
+  .lp-passos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lp-passos .lp-casa:last-child { grid-column: 1 / -1; }
+  .lp-casa { min-height: 0; padding: 18px; }
+  /* Em duas colunas, a casa 3 fica clara e a 4 escura para manter o xadrez. */
+  .lp-passos .lp-casa:nth-child(3) { background: #EFDFD2; --texto: #1E2B30; --suave: #56636A; }
+  .lp-passos .lp-casa:nth-child(4) { background: var(--petroleo); --texto: #F6E9DF; --suave: #C2BAB1; }
+  .lp-casa-peca::after { width: 64px; }
+  .lp-casa-peca p { padding-right: 56px; }
+  .lp-n { font-size: 34px; }
+  .lp-blocos, .lp-principios, .lp-bateria { grid-template-columns: minmax(0, 1fr); }
+  .lp-bateria { gap: 28px; }
+  .lp-final { padding: 72px 0 0; }
+  .lp-final-ladrilhos { position: static; width: 100%; --colunas: 4; margin-top: 56px; }
+  .lp-laudo { padding: 30px 20px 22px; }
+  .lp-registro { grid-template-columns: minmax(0, 1fr); }
+  .lp-registro dd { margin-bottom: 6px; }
+  .lp-cta .lp-botao { width: 100%; }
+}
+@media (max-width: 480px) {
+  .lp-entradas { grid-template-columns: minmax(0, 1fr); }
+  .lp-botao-topo { padding: 8px 12px; font-size: 13.5px; }
+  .lp-marca { font-size: 19px; }
+  .lp-rodape-marca { gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Botão de tema no topo da landing: só o ícone. */
+.lp-topo-acoes { display: flex; align-items: center; gap: 6px; }
+.lp-topo .tema-botao { padding: 9px; }
+.lp-topo .tema-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Aviso neutro no trecho de laudo (sem faixa de teste) */
+.lp-laudo-banner { color: var(--suave); font-weight: 500; border-color: rgba(var(--tinta), .18); background: rgba(var(--tinta), .03); }

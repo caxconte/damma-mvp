@@ -1,0 +1,17 @@
+{
+  "name": "damma-mvp",
+  "private": true,
+  "type": "module",
+  "description": "DAMMA · laudo de verificação (bloco Jornalístico). Site estático + funções em api/ (Vercel).",
+  "scripts": {
+    "start": "node --env-file-if-exists=servidor/.env servidor/dev.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "openai": "^7.65.0",
+    "zod": "^4.6.7"
+  }
+}

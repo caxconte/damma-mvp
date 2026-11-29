@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAMMA · Checagem jornalística</title>
+  <meta name="description" content="Antes de publicar, confira de onde veio uma notícia: se é o que diz ser, se foi alterada e o que as fontes dizem sobre cada afirmação. Laudo com o método e as fontes.">
+  <meta name="theme-color" content="#1E2B30">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2B30'/%3E%3Cg transform='translate%2813 12%29 scale%28.235%29' fill='%23F6E9DF'%3E%3Cpath d='M96 0H160V42H96Z'/%3E%3Cpath d='M0 108H92V48A92 60 0 0 0 0 108Z'/%3E%3Cpath fill='%23B02A47' d='M98 48H160V100A62 64 0 0 1 98 164Z'/%3E%3Cpath d='M92 114V164H38A54 50 0 0 1 92 114Z'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="js/tema.js?v=20261129m"></script>
+  <link rel="stylesheet" href="css/base.css?v=20261129m">
+  <link rel="stylesheet" href="css/landing.css?v=20261129m">
+</head>
+<body class="lp">
+  <a class="lp-pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="lp-topo escuro">
+    <div class="lp-faixa lp-topo-interno">
+      <a class="marca lp-marca" href="./" aria-label="DAMMA, início"><svg class="marca-simbolo" viewBox="0 0 160 164" aria-hidden="true" focusable="false"><path d="M96 0H160V42H96Z"/><path d="M0 108H92V48A92 60 0 0 0 0 108Z"/><path class="vermelho" d="M98 48H160V100A62 64 0 0 1 98 164Z"/><path d="M92 114V164H38A54 50 0 0 1 92 114Z"/></svg><svg class="marca-nome" viewBox="0 0 214 40" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M0 0H16A20 20 0 0 1 16 40H0ZM7 7V33H16A13 13 0 0 0 16 7ZM44 40L59.5 0H66.5L82 40H74.5L63 10.5L51.5 40ZM88 40V0H96L107 22L118 0H126V40H119V14L109.5 32H104.5L95 14V40ZM132 40V0H140L151 22L162 0H170V40H163V14L153.5 32H148.5L139 14V40ZM176 40L191.5 0H198.5L214 40H206.5L195 10.5L183.5 40Z"/></svg></a>
+      <div class="lp-topo-acoes">
+        <button class="tema-botao" type="button" data-tema-botao><svg class="ic ic-lua" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic ic-sol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><span class="tema-rotulo">Tema escuro</span></button>
+        <a class="botao lp-botao-topo" href="app.html#/nova">Analisar uma matéria</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="lp-main">
+
+    <!-- Abertura: o painel da identidade, texto à esquerda e mosaico de ladrilhos sangrando à direita -->
+    <section class="lp-hero escuro" aria-labelledby="titulo-hero">
+      <div class="lp-faixa lp-hero-grade">
+        <div class="lp-hero-texto">
+          <h1 id="titulo-hero">Antes de publicar, confira de onde veio uma notícia.</h1>
+          <p class="lp-lead">Cole o link de uma matéria. A metodologia da DAMMA confere de onde ela veio e checa as afirmações, e entrega um laudo que mostra o método e as fontes, diz o que não foi possível concluir e termina com um resumo.</p>
+          <div class="lp-cta">
+            <a class="botao lp-botao" href="app.html#/nova">Analisar uma matéria</a>
+            <span class="lp-cta-nota">Metodologia DAMMA</span>
+          </div>
+          <div class="lp-lema">
+            <span class="lp-lema-fio" aria-hidden="true"></span>
+            <p class="assinatura">Verifique.<br>Confie.<br>Decida.</p>
+          </div>
+        </div>
+      </div>
+      <div class="lp-mosaico ladrilhos" aria-hidden="true">
+        <span class="ladrilho" style="--c1:#1E2B30;--c2:#F6E9DF;--i:0"></span>
+        <span class="ladrilho r1" style="--c1:#F6E9DF;--c2:#1E2B30;--i:1"></span>
+        <span class="ladrilho cheio" style="--c1:#8E1730;--i:2"></span>
+        <span class="ladrilho r3" style="--c1:#F6E9DF;--c2:#1E2B30;--i:3"></span>
+        <span class="ladrilho r2" style="--c1:#8E1730;--c2:#1E2B30;--i:4"></span>
+        <span class="ladrilho r1" style="--c1:#1E2B30;--c2:#27373E;--i:5"></span>
+        <span class="ladrilho r3" style="--c1:#F6E9DF;--c2:#D67A4A;--i:6"></span>
+        <span class="ladrilho" style="--c1:#8E1730;--c2:#D67A4A;--i:7"></span>
+        <span class="ladrilho cheio" style="--c1:#F6E9DF;--i:8"></span>
+        <span class="ladrilho r2" style="--c1:#D67A4A;--c2:#1E2B30;--i:9"></span>
+        <span class="ladrilho" style="--c1:#1E2B30;--c2:#8E1730;--i:10"></span>
+        <span class="ladrilho r1" style="--c1:#F6E9DF;--c2:#8E1730;--i:11"></span>
+        <span class="ladrilho r3" style="--c1:#1E2B30;--c2:#F6E9DF;--i:12"></span>
+        <span class="ladrilho cheio" style="--c1:#8E1730;--i:13"></span>
+        <span class="ladrilho r2" style="--c1:#F6E9DF;--c2:#1E2B30;--i:14"></span>
+        <span class="ladrilho" style="--c1:#D67A4A;--c2:#F6E9DF;--i:15"></span>
+      </div>
+    </section>
+
+    <!-- Três perguntas -->
+    <section class="lp-secao lp-perguntas-secao" aria-labelledby="titulo-perguntas">
+      <div class="lp-faixa">
+        <div class="lp-secao-cabeca">
+          <h2 id="titulo-perguntas" class="lp-h2">Três perguntas, três conclusões separadas.</h2>
+          <p class="lp-intro">Não existe nota única.</p>
+        </div>
+        <ol class="lp-perguntas" role="list">
+          <li>
+            <span class="lp-glifo ladrilho" style="--c1:transparent;--c2:var(--texto)" aria-hidden="true"></span>
+            <h3>De onde veio</h3>
+            <p>Esta notícia é o que diz ser?</p>
+          </li>
+          <li>
+            <span class="lp-glifo ladrilho r1" style="--c1:transparent;--c2:#D67A4A" aria-hidden="true"></span>
+            <h3>Histórico</h3>
+            <p>Corresponde à edição impressa daquela data, e circula no tempo certo?</p>
+          </li>
+          <li>
+            <span class="lp-glifo ladrilho r3" style="--c1:transparent;--c2:#8E1730" aria-hidden="true"></span>
+            <h3>Checagem das afirmações</h3>
+            <p>Cada afirmação recebe a sua conclusão:</p>
+            <ul class="lp-vereditos" role="list" aria-label="Conclusões possíveis para cada afirmação">
+              <li class="tag">Sustentada</li>
+              <li class="tag">Refutada</li>
+              <li class="tag">Evidência insuficiente</li>
+              <li class="tag">Evidência conflitante ou seleção enviesada</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Entradas -->
+    <section class="lp-secao" aria-labelledby="titulo-entradas">
+      <div class="lp-faixa">
+        <div class="lp-secao-cabeca">
+          <h2 id="titulo-entradas" class="lp-h2">O conteúdo como ele chegou à redação.</h2>
+        </div>
+        <ul class="lp-entradas" role="list">
+          <li>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+            <h3>URL</h3>
+            <p>O endereço de uma notícia publicada em site.</p>
+          </li>
+          <li class="lp-entrada-breve" aria-disabled="true">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></svg>
+            <h3>Texto <span class="tag">Em breve</span></h3>
+            <p>O texto de uma notícia, colado como chegou.</p>
+          </li>
+          <li class="lp-entrada-breve" aria-disabled="true">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9.5" cy="10" r="1.6"/><path d="m20 15-4.5-4.5L7 19"/></svg>
+            <h3>Print <span class="tag">Em breve</span></h3>
+            <p>A captura de tela de uma notícia que circulou.</p>
+          </li>
+          <li class="lp-entrada-breve" aria-disabled="true">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h11l3 3v11H5z"/><path d="M8 9h5M8 12.5h8M8 16h8"/></svg>
+            <h3>Recorte de jornal impresso <span class="tag">Em breve</span></h3>
+            <p>Recorte, foto ou print de página, ou transcrição de jornal impresso.</p>
+          </li>
+          <li class="lp-entrada-breve" aria-disabled="true">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3"/></svg>
+            <h3>Vídeo <span class="tag">Em breve</span></h3>
+            <p>Ainda fora da metodologia.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Método: os cinco passos como uma fileira do tabuleiro -->
+    <section class="lp-secao" aria-labelledby="titulo-metodo">
+      <div class="lp-faixa">
+        <div class="lp-secao-cabeca">
+          <h2 id="titulo-metodo" class="lp-h2">Cinco passos, cada um com a sua pergunta.</h2>
+          <p class="lp-intro">Quatro passos são obrigatórios para todo conteúdo. O terceiro é o bloco temático, escolhido pelo tipo de conteúdo.</p>
+        </div>
+
+        <ol class="lp-passos" role="list">
+          <li class="lp-casa lp-casa-escura">
+            <span class="lp-n" aria-hidden="true">1</span>
+            <h3>O conteúdo foi alterado?</h3>
+            <p>O texto bate com o publicado? Há sinal de IA?</p>
+          </li>
+          <li class="lp-casa">
+            <span class="lp-n" aria-hidden="true">2</span>
+            <h3>Fontes e autores</h3>
+            <p>Quem publicou, quando, e há prova independente de que existia?</p>
+          </li>
+          <li class="lp-casa lp-casa-escura">
+            <span class="lp-n" aria-hidden="true">3</span>
+            <h3>Bloco temático</h3>
+            <p>Regras do segmento, escolhidas pelo tipo de conteúdo.</p>
+          </li>
+          <li class="lp-casa">
+            <span class="lp-n" aria-hidden="true">4</span>
+            <h3>Conclusão e cruzamento dos resultados</h3>
+            <p>Como os resultados se combinam?</p>
+          </li>
+          <li class="lp-casa lp-casa-peca">
+            <span class="lp-n" aria-hidden="true">5</span>
+            <h3>Laudo</h3>
+            <p>A saída escrita, com o método e as fontes.</p>
+          </li>
+        </ol>
+
+        <div class="lp-pacote">
+          <div class="lp-pacote-cabeca">
+            <h3>Passo 3 · blocos temáticos</h3>
+            <span class="tag">Jornalístico e Histórico</span>
+          </div>
+          <div class="lp-blocos">
+            <div class="lp-bloco">
+              <p class="lp-bloco-nome" id="bloco-jornalistico">Bloco Jornalístico</p>
+              <ul class="lp-itens" role="list" aria-labelledby="bloco-jornalistico">
+                <li>Detalhe fora de época</li>
+                <li>Afirmações</li>
+                <li>Checagens publicadas</li>
+                <li>Evidências</li>
+                <li>Veredito</li>
+              </ul>
+            </div>
+            <div class="lp-bloco">
+              <p class="lp-bloco-nome" id="bloco-historico">Bloco Histórico</p>
+              <ul class="lp-itens" role="list" aria-labelledby="bloco-historico">
+                <li>Achamos a edição no arquivo do jornal?</li>
+                <li>Bate com a página impressa?</li>
+                <li>Data, dia da semana e número da edição</li>
+                <li>Quando circulou</li>
+                <li>Confirmação independente</li>
+              </ul>
+            </div>
+          </div>
+          <p class="lp-nota">O Histórico entra quando a entrada é recorte, print ou foto de página, ou transcrição de jornal impresso, ou quando o caso indica uma edição de acervo. Nos demais casos de notícia (URL, texto de site, print de site), roda só o Jornalístico.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Laudo -->
+    <section class="lp-secao lp-secao-laudo escuro" aria-labelledby="titulo-laudo">
+      <div class="lp-faixa lp-laudo-grade">
+        <div class="lp-secao-cabeca lp-laudo-texto">
+          <h2 id="titulo-laudo" class="lp-h2">Cada pergunta em uma seção, cada seção com a sua conclusão.</h2>
+          <ul class="lp-lista-simples" role="list">
+            <li><strong>De onde veio.</strong> Se o conteúdo é o que diz ser: veículo, autoria, data e se foi alterado.</li>
+            <li><strong>Histórico.</strong> Quando o conteúdo vem de jornal impresso: a comparação com a edição no arquivo do jornal.</li>
+            <li><strong>Checagem das afirmações.</strong> Cada afirmação com as suas evidências e o seu veredito.</li>
+            <li><strong>Cruzamento dos resultados.</strong> Quando um trecho alterado contém uma afirmação, o laudo diz isso. Se não houver gatilho, diz por quê.</li>
+            <li><strong>Limites.</strong> O que o laudo não verifica, sempre no mesmo texto.</li>
+          </ul>
+        </div>
+
+        <figure class="lp-laudo-figura">
+          <article class="laudo lp-laudo" aria-label="Trecho de um laudo de exemplo">
+            <p class="lp-laudo-banner">Laudo DAMMA. Indício técnico: não substitui perícia nem a decisão de quem o usa.</p>
+
+            <div class="laudo-topo">
+              <div>
+                <p class="modelo">Exemplo · bloco Histórico</p>
+                <p class="lp-laudo-numero">Recorte de jornal impresso</p>
+              </div>
+              <span class="tag">Exemplo</span>
+            </div>
+            <p class="lp-laudo-entrada">Recorte da capa do Estadão de 04/08/2026, com US$ 54,5 bi no lugar de 34,5.</p>
+
+            <section aria-labelledby="h2-procedencia">
+              <h3 class="lp-laudo-rotulo" id="h2-procedencia">De onde veio</h3>
+              <div class="lp-regra">
+                <span class="lp-regra-nome">O texto recebido é igual ao publicado?</span>
+                <span class="lp-selo lp-selo-alerta">Alterado</span>
+              </div>
+              <p class="lp-laudo-nota">Cópia simples via tela, com a leitura automática da página colada pela equipe: indício.</p>
+            </section>
+
+            <section aria-labelledby="h2-historico">
+              <h3 class="lp-laudo-rotulo" id="h2-historico">Histórico</h3>
+              <div class="lp-regra">
+                <span class="lp-regra-nome">O texto bate com a página impressa?</span>
+                <span class="lp-selo lp-selo-alerta">Não corresponde</span>
+              </div>
+            </section>
+
+            <section aria-labelledby="h2-checagem">
+              <h3 class="lp-laudo-rotulo" id="h2-checagem">Checagem das afirmações</h3>
+              <div class="lp-regra">
+                <span class="lp-regra-nome">“US$ 54,5 bi”</span>
+                <span class="lp-selo lp-selo-claro">Evidência insuficiente</span>
+              </div>
+              <p class="lp-laudo-nota">Checagens de agências e fontes: não verificado.</p>
+            </section>
+
+            <section aria-labelledby="h2-revisao">
+              <h3 class="lp-laudo-rotulo" id="h2-revisao">Cruzamento dos resultados</h3>
+              <div class="lp-ponto">
+                <div class="lp-ponto-cabeca">
+                  <strong>Cruzamento dos resultados</strong>
+                  <span class="lp-selo lp-selo-claro">Dispara</span>
+                </div>
+                <p>A afirmação não consta da edição de 04/08/2026 do Estadão; foi introduzida no conteúdo recebido.</p>
+              </div>
+            </section>
+
+            <section aria-labelledby="h2-registro">
+              <h3 class="lp-laudo-rotulo" id="h2-registro">Registro</h3>
+              <dl class="lp-registro">
+                <dt>Metodologia</dt><dd>DAMMA</dd>
+                <dt>Impressão digital do laudo</dt><dd class="hash">sha256 …</dd>
+                <dt>Registro em blockchain</dt><dd>não realizado</dd>
+              </dl>
+            </section>
+          </article>
+          <figcaption class="lp-nota">Trecho de um laudo de exemplo. O laudo completo traz cada verificação, o que foi consultado, o resumo, os limites e os dados técnicos.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- O que o laudo não é -->
+    <section class="lp-secao" aria-labelledby="titulo-nao-e">
+      <div class="lp-faixa">
+        <div class="lp-nao-e">
+          <div class="lp-secao-cabeca">
+            <h2 id="titulo-nao-e" class="lp-h2">O que o laudo não é</h2>
+            <p class="lp-intro">O laudo fala da afirmação, nunca de quem a fez ou compartilhou. Quem decide o que fazer com ele é a redação.</p>
+            <blockquote class="lp-limites">
+              <p>Verifica conteúdo e afirmações, não acusa pessoa nem veículo. Não checa a notícia inteira, só as afirmações listadas. Prova o que o veículo declara e quando o conteúdo existia, não quem escreveu. Com jornal impresso, a comparação depende do OCR e não verifica papel, tinta nem diagramação.</p>
+              <footer class="lp-nota">Texto fixo da seção Limites, igual em todo laudo.</footer>
+            </blockquote>
+          </div>
+          <ul class="lp-nao-lista" role="list">
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>Não é um juízo sobre pessoa ou veículo.</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>Não usa “notícia falsa”, “notícia verdadeira” nem “fake news”.</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>Não é uma nota única: cada seção tem a sua conclusão.</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>Não checa a notícia inteira, só as afirmações listadas.</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>Não prova quem escreveu.</li>
+            <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>Não é prova pericial: é um indício técnico.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confiança no método -->
+    <section class="lp-secao" aria-labelledby="titulo-confianca">
+      <div class="lp-faixa">
+        <div class="lp-secao-cabeca">
+          <h2 id="titulo-confianca" class="lp-h2">Cada resultado diz se é conclusão firme ou só indício.</h2>
+        </div>
+        <ul class="lp-principios" role="list">
+          <li>
+            <h3>Só a cópia com prova de autenticidade permite conclusão firme</h3>
+            <p>A cópia com prova de autenticidade guarda a página com a sua impressão digital. Com cópia simples, leitura automática da página digitalizada ou leitura de tela, todo resultado é indício.</p>
+          </li>
+          <li>
+            <h3>Captura de terceiro nunca dá conclusão firme sozinha</h3>
+            <p>Nenhuma regra chega a uma conclusão firme só com uma captura do Wayback Machine ou do Arquivo.pt.</p>
+          </li>
+          <li>
+            <h3>Erro de leitura automática nunca é alteração</h3>
+            <p>Texto de acervo vem de página escaneada, com colunas misturadas e erros de leitura. Isso não conta como alteração. Troca de dígito por dígito, ou de palavra inteira, não é erro conhecido de leitura automática.</p>
+          </li>
+          <li>
+            <h3>Nunca inventa fonte</h3>
+            <p>Se uma fonte, data, autor ou link não foi encontrado, o laudo diz “não encontrado” e onde buscou. Conhecimento prévio do modelo nunca é evidência.</p>
+          </li>
+          <li>
+            <h3>Não localizar não é prova de inexistência</h3>
+            <p>Quando o texto não é localizado no veículo ou no acervo, o laudo registra onde buscou. Nunca diz que o conteúdo é “falso”.</p>
+          </li>
+          <li>
+            <h3>O que não rodou aparece como não verificado</h3>
+            <p>Se uma ferramenta não retorna, a verificação sai como “não verificado” e as afirmações ficam com evidência insuficiente.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="lp-final" aria-labelledby="titulo-final">
+      <div class="lp-final-ladrilhos ladrilhos" aria-hidden="true">
+        <span class="ladrilho r3" style="--c1:#8E1730;--c2:#F6E9DF"></span><span class="ladrilho cheio" style="--c1:#1E2B30"></span><span class="ladrilho r2" style="--c1:#8E1730;--c2:#D67A4A"></span><span class="ladrilho" style="--c1:#F6E9DF;--c2:#1E2B30"></span>
+      </div>
+      <div class="lp-faixa lp-final-interno">
+        <h2 id="titulo-final" class="lp-h2">Confira uma matéria agora.</h2>
+        <p class="lp-intro">Cole o link, acompanhe a análise e leia o laudo, com o resumo no fim.</p>
+        <div class="lp-cta">
+          <a class="botao lp-botao lp-botao-claro" href="app.html#/nova">Analisar uma matéria</a>
+        </div>
+        <p class="lp-nota">O laudo é um indício técnico: não substitui perícia nem a decisão de quem o usa.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-rodape escuro">
+    <div class="lp-faixa lp-rodape-interno">
+      <div class="lp-rodape-marca">
+        <span class="marca lp-marca" aria-hidden="true"><svg class="marca-simbolo" viewBox="0 0 160 164" aria-hidden="true" focusable="false"><path d="M96 0H160V42H96Z"/><path d="M0 108H92V48A92 60 0 0 0 0 108Z"/><path class="vermelho" d="M98 48H160V100A62 64 0 0 1 98 164Z"/><path d="M92 114V164H38A54 50 0 0 1 92 114Z"/></svg><svg class="marca-nome" viewBox="0 0 214 40" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M0 0H16A20 20 0 0 1 16 40H0ZM7 7V33H16A13 13 0 0 0 16 7ZM44 40L59.5 0H66.5L82 40H74.5L63 10.5L51.5 40ZM88 40V0H96L107 22L118 0H126V40H119V14L109.5 32H104.5L95 14V40ZM132 40V0H140L151 22L162 0H170V40H163V14L153.5 32H148.5L139 14V40ZM176 40L191.5 0H198.5L214 40H206.5L195 10.5L183.5 40Z"/></svg></span>
+        <span class="lp-rodape-fio" aria-hidden="true"></span>
+        <p class="assinatura">Inteligência<br>que enxerga<br>o todo.</p>
+      </div>
+      <p class="lp-rodape-legal">DAMMA · 2026 · <a href="https://github.com/caxconte/damma-mvp">código aberto (AGPL-3.0)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

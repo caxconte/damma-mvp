@@ -1,0 +1,21 @@
+# Segredos: nunca vão para o repositório
+.env
+.env.*
+!servidor/.env.exemplo
+servidor/.env
+
+# Metodologia e material interno da DAMMA (privados)
+privado/
+docs/
+CLAUDE.md
+SPEC.md
+SPEC-v0.2.md
+LEIA-ME.md
+PRODUCT.md
+DESIGN.md
+.impeccable/
+
+# Gerados
+node_modules/
+.vercel/
+.DS_Store
